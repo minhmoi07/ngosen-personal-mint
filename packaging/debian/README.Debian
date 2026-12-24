@@ -14,4 +14,4 @@ may still be needed before Vietnamese typing works:
    fcitx5 ships its own Vietnamese list. Otherwise open "Fcitx 5
    Configuration" (fcitx5-configtool), add "Ngó Sen", and apply.
 
-The one-line installer from https://github.com/ngosen/ngosen does both steps.
+The one-line installer from https://github.com/minhmoi07/ngosen-personal-mint does both steps.

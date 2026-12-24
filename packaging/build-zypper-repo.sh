@@ -8,7 +8,7 @@ set -euo pipefail
 
 src=${1:?usage: build-zypper-repo.sh <rpms-dir> <output-dir>}
 out=${2:?usage: build-zypper-repo.sh <rpms-dir> <output-dir>}
-url=${3:-https://ngosen.github.io/ngosen/opensuse}
+url=${3:-https://github.com/minhmoi07/ngosen-personal-mint}
 
 rm -rf "$out"
 mkdir -p "$out/x86_64"

@@ -1,21 +1,23 @@
 #!/bin/bash
-# Installs the Ngó Sen package built for this distribution from the latest GitHub release.
+# Installs the personal Ngó Sen package built from minhmoi07/ngosen-personal-mint.
 #
-#   curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --fcitx5
 #
 # Everything lives in functions and main runs on the last line, so a download that is cut short
 # cannot run half a script.
 set -euo pipefail
 
-FCITX5_RELEASE_URL=${NGOSEN_RELEASE_URL:-https://github.com/ngosen/ngosen/releases/latest/download}
+FCITX5_RELEASE_URL=${NGOSEN_RELEASE_URL:-https://github.com/minhmoi07/ngosen-personal-mint/releases/latest/download}
 RELEASE_URL=$FCITX5_RELEASE_URL
 CHECK_AUTOSTART=ngosen-check-after-install.desktop
-IBUS_RELEASE_URL=${NGOSEN_IBUS_RELEASE_URL:-https://github.com/ngosen/ibus-ngosen/releases/latest/download}
-REPO_URL=${NGOSEN_REPO_URL:-https://ngosen.github.io/ngosen}
-SOURCE_GUIDE="https://github.com/ngosen/ngosen/blob/main/TU-DUNG.md"
-OSTREE_ISSUE="https://github.com/ngosen/ngosen/issues/492"
-UPDATE_GUIDE="https://github.com/ngosen/ngosen#cập-nhật-bằng-trình-quản-lý-gói"
-DISTRO_GUIDE="https://github.com/ngosen/ngosen#goi-cua-distro"
+IBUS_RELEASE_URL=""
+REPO_URL=""
+# Used only to detect and remove leftover upstream APT sources so the machine never pulls updates from ngosen/ngosen.
+UPSTREAM_APT_URL="https://ngosen.github.io/ngosen/apt"
+SOURCE_GUIDE="https://github.com/minhmoi07/ngosen-personal-mint/blob/main/TU-DUNG.md"
+OSTREE_ISSUE="https://github.com/minhmoi07/ngosen-personal-mint"
+UPDATE_GUIDE="https://github.com/minhmoi07/ngosen-personal-mint"
+DISTRO_GUIDE="https://github.com/minhmoi07/ngosen-personal-mint"
 # The repository key is pinned here because this script is what users already trust; the
 # release workflow refuses to publish a key with another checksum.
 REPO_KEY_SHA256=c21e303174f29e12540e993893f20d0b76488bbaa6a8c2f5bea6f6a64ab03fb7
@@ -45,7 +47,7 @@ first_install=0
 fcitx5_current=0
 manager=
 pattern=
-add_repo=1
+add_repo=0
 repo_added=0
 # The APT suite for this machine, set by detect_distribution.
 repo_suite=
@@ -199,7 +201,7 @@ detect_distribution() {
     fi
 
     # Ubuntu 22.04 (and Linux Mint 21) had packages up to 1.6.4.
-    [ "$codename" = jammy ] && die "Ngó Sen từ 1.7.0 cần Ubuntu 24.04 trở lên (Linux Mint 22 trở lên). Bản cuối cho Ubuntu 22.04 là 1.6.4: https://github.com/ngosen/ngosen/releases/tag/ngosen-1.6.4-1"
+    [ "$codename" = jammy ] && die "Ngó Sen từ 1.7.0 cần Ubuntu 24.04 trở lên (Linux Mint 22 trở lên)."
     unsupported "${id:-bản phân phối này} ${codename:-$version}"
 }
 
@@ -222,9 +224,7 @@ debian_base() {
 
 # The IBus edition has its own releases, which cover fewer distributions.
 has_ibus_package() {
-    local sums ibus_pattern="ibus-ngosen${pattern#"$package_name"}"
-    sums=$(fetch -sS "$IBUS_RELEASE_URL/SHA256SUMS" 2>/dev/null) || return 1
-    grep -qE "^[0-9a-f]{64}  ${ibus_pattern}\$" <<<"$sums"
+    return 1
 }
 
 # One item of the list shown before "Tiếp tục?"; more arguments continue it on new lines.
@@ -238,9 +238,7 @@ step() {
 }
 
 use_ibus_edition() {
-    edition=ibus
-    package_name=ibus-ngosen
-    RELEASE_URL=$IBUS_RELEASE_URL
+    die "Bản cá nhân minhmoi07/ngosen-personal-mint chỉ hỗ trợ --fcitx5."
 }
 
 use_fcitx5_edition() {
@@ -387,9 +385,9 @@ show_plan() {
         step "thay gói fcitx5-ngosen $distro_version của distro bằng gói Ngó Sen. Từ đó apt chỉ lấy" \
             "version mới từ Ngó Sen, kể cả khi distro có version mới hơn. Cách quay lại gói của distro:" \
             "$DISTRO_GUIDE"
-        if ! wants_repo && ! apt_repo_file /etc/apt "$REPO_URL/apt" >/dev/null; then
-            step "không thêm repo Ngó Sen, nên máy không nhận version mới nào nữa cho tới khi quay lại" \
-                "gói của distro"
+        if ! wants_repo; then
+            step "không thêm repo Ngó Sen gốc, nên máy chỉ dùng bản cá nhân đã cài cho tới khi bạn tự chạy lại" \
+                "lệnh cài từ minhmoi07/ngosen-personal-mint"
         fi
     fi
     if [ "$replace_other" -eq 1 ]; then
@@ -413,6 +411,9 @@ show_plan() {
             "khi đăng nhập"
     fi
     show_session_plan
+    if has_upstream_ngosen_apt_repo; then
+        step "gỡ nguồn apt Ngó Sen gốc (ngosen.github.io) để hệ thống không tự cập nhật từ repo gốc nữa"
+    fi
     if wants_repo && apt_repo_missing; then
         step "thêm repo Ngó Sen để nhận version mới khi cập nhật hệ thống (bỏ qua bằng --no-repo)"
     fi
@@ -648,7 +649,7 @@ install_package() {
             [ "${#extras[@]}" -eq 0 ] || package_changed=1
             settings_window_packages
             apt_qt_packages
-            as_root env NGOSEN_INSTALLER=1 apt-get install -y "${no_recommends[@]}" "$package" "${extras[@]}" "${settings_packages[@]}"
+            as_root env NGOSEN_INSTALLER=1 apt-get install -y --allow-downgrades "${no_recommends[@]}" "$package" "${extras[@]}" "${settings_packages[@]}"
             ;;
         pacman)
             [ -n "$aur_package" ] || install_with_pacman "$package"
@@ -719,12 +720,42 @@ apt_repo_file() {
     return 1
 }
 
-# A test build would lose its next fixes to the published release, so it gets no repository.
+# Personal build: never subscribe to any upstream APT repository.
 wants_repo() {
-    [ "$add_repo" -eq 1 ] && [ "$manager" = apt ] || return 1
-    case "$RELEASE_URL" in
-        */releases/download/next-build | */releases/download/pr-*-build) return 1 ;;
-    esac
+    return 1
+}
+
+has_upstream_ngosen_apt_repo() {
+    [ "$manager" = apt ] || return 1
+    if [ -e "$APT_LIST" ] || [ -e "$APT_KEYRING" ] || [ -e "$REPO_RECORD" ]; then
+        return 0
+    fi
+    apt_repo_file /etc/apt "$UPSTREAM_APT_URL" >/dev/null
+}
+
+remove_upstream_ngosen_apt_repo() {
+    [ "$manager" = apt ] || return 0
+    local removed=0 found
+    for found in "$APT_LIST" "$APT_KEYRING" "$REPO_RECORD"; do
+        if [ -e "$found" ]; then
+            as_root rm -f "$found"
+            say "Đã gỡ tệp repo gốc: $found"
+            removed=1
+        fi
+    done
+    if [ -d "$(dirname "$REPO_RECORD")" ]; then
+        as_root rmdir --ignore-fail-on-non-empty "$(dirname "$REPO_RECORD")" 2>/dev/null || :
+    fi
+    while found=$(apt_repo_file /etc/apt "$UPSTREAM_APT_URL"); do
+        if [ "$found" = "/etc/apt/sources.list" ]; then
+            say "Cảnh báo: phát hiện nguồn ngosen.github.io trong /etc/apt/sources.list; hãy mở và xoá dòng đó thủ công."
+            break
+        fi
+        as_root rm -f "$found"
+        say "Đã gỡ nguồn apt gốc: $found"
+        removed=1
+    done
+    [ "$removed" -eq 0 ] || say "Đã ngắt hoàn toàn nguồn cập nhật apt từ ngosen/ngosen."
 }
 
 # Files of the user's own, even a disabled source, are never written over.
@@ -2139,7 +2170,7 @@ main() {
         https://* | file:///*) ;;
         *) die "NGOSEN_RELEASE_URL phải bắt đầu bằng https://" ;;
     esac
-    case "$REPO_URL" in
+    [ -z "$REPO_URL" ] || case "$REPO_URL" in
         *[[:space:]]*) die "NGOSEN_REPO_URL không được có khoảng trắng" ;;
         https://* | file:///*) ;;
         *) die "NGOSEN_REPO_URL phải bắt đầu bằng https://" ;;
@@ -2195,6 +2226,7 @@ main() {
         [ "$(installed_package_version)" = "$(package_file_version "$workdir/$file")" ]; then
         package_changed=0
     fi
+    remove_upstream_ngosen_apt_repo
     install_package "$workdir/$file"
     remove_other_package
     [ "$package_changed" -eq 1 ] || [ -n "$aur_package" ] || say "Bản này đã được cài từ trước, không cài lại."

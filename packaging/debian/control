@@ -1,7 +1,7 @@
 Source: fcitx5-ngosen
 Section: utils
 Priority: optional
-Maintainer: Nguyen Phi <nguyenphidt@gmail.com>
+Maintainer: minhmoi07 <minhmoc299@gmail.com>
 Build-Depends: debhelper-compat (= 13),
                dh-python,
                dh-sequence-python3,
@@ -19,7 +19,7 @@ Build-Depends: debhelper-compat (= 13),
                python3,
                librsvg2-bin
 Standards-Version: 4.6.0
-Homepage: https://github.com/ngosen/ngosen
+Homepage: https://github.com/minhmoi07/ngosen-personal-mint
 
 Package: fcitx5-ngosen
 Architecture: any

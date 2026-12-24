@@ -127,11 +127,10 @@ FEATURES = [
         "how": N_(
             "Ngó Sen now runs on Windows 10 (1903 or later) and Windows 11, 64-bit, with the same typing"
             " core as here. It types through the Text Services Framework, the input method system built"
-            " into Windows. Download it at ngosen.github.io/ngo-sen-cho-windows."
+            " into Windows."
         ),
         "example": "",
         "target": None,
-        "link": (N_("Open the Windows page"), "https://ngosen.github.io/ngo-sen-cho-windows/"),
     },
     {
         "version": "1.18",
@@ -425,8 +424,6 @@ FEATURES = [
         ),
         "example": "",
         "target": ("setting", "SettingsToolkit"),
-        # Pictures of the GTK look for people still in the Qt one; the GTK page leaves it out.
-        "link": (N_("See the GTK look"), "https://ngosen.github.io/huong-dan/cua-so-cai-dat/"),
     },
     {
         "version": "1.6",

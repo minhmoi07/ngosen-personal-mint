@@ -143,10 +143,9 @@ class CheckPage(QWidget):
             )
         )
         send = QHBoxLayout()
-        self.message_btn = _button(_("Message on Facebook…"), self.open_chat)
         self.report_btn = _button(_("Report on GitHub…"), self.open_report)
         self.copy_btn = _button(_("Copy result"), self.copy_report)
-        for button in (self.message_btn, self.report_btn, self.copy_btn):
+        for button in (self.report_btn, self.copy_btn):
             send.addWidget(button)
         send.addStretch()
         layout.addLayout(send)

@@ -11,10 +11,10 @@ LOGO = APP_ID
 ENAMEL = ("#1c6b5f", "#247b6c")
 ON_ENAMEL = "#f0f5ee"
 
-REPO_URL = "https://github.com/ngosen/ngosen"
+REPO_URL = "https://github.com/minhmoi07/ngosen-personal-mint"
 ISSUE_URL = f"{REPO_URL}/issues/new"
 FEATURE_REQUEST_URL = f"{ISSUE_URL}?template=feature_request.yml"
 AI_HELP_URL = f"{REPO_URL}/blob/main/docs/ai-help.md"
 UPDATE_GUIDE_URL = f"{REPO_URL}#cập-nhật-bằng-trình-quản-lý-gói"
-# A chat with the Ngó Sen Facebook page, for people without a GitHub account.
-MESSENGER_URL = "https://m.me/61595753582618"
+# Personal fork: no external Facebook Messenger contact.
+MESSENGER_URL = REPO_URL

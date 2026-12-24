@@ -5,7 +5,7 @@ Version:        1.21.0
 Release:        1%{?dist}
 Summary:        Ngó Sen, a Vietnamese input method for fcitx5
 License:        GPL-3.0-or-later AND CC-BY-SA-4.0 AND ODC-By-1.0
-URL:            https://github.com/ngosen/ngosen
+URL:            https://github.com/minhmoi07/ngosen-personal-mint
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildRequires:  cmake

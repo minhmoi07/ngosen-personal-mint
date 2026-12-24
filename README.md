@@ -1,3 +1,14 @@
+> **Bản cá nhân (`minhmoi07/ngosen-personal-mint`)**
+>
+> Kho này đã tách hoàn toàn khỏi repo gốc `ngosen/ngosen` (đóng băng từ `1.21.0`, build offline từ `bamboo-rs/vendor/`, không thêm/không cập nhật từ repo APT gốc).
+>
+> Cài đặt bản `fcitx5` trên Linux Mint / Ubuntu / Debian:
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --fcitx5
+> ```
+
+---
+
 <div align="center">
 
 <img src="data/icons/hicolor/scalable/apps/io.github.ngosen.NgoSen.Settings.svg" alt="Logo Ngó Sen" width="128">

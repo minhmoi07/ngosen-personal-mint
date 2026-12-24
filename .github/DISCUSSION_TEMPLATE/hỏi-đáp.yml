@@ -3,7 +3,7 @@ body:
     attributes:
       value: |
         Hỏi về cách cài hoặc dùng Ngó Sen ở đây.
-        Nếu Ngó Sen gõ sai chữ hoặc treo, mở issue bằng form [Báo lỗi](https://github.com/ngosen/ngosen/issues/new/choose).
+        Nếu Ngó Sen gõ sai chữ hoặc treo, mở issue bằng form [Báo lỗi](https://github.com/minhmoi07/ngosen-personal-mint/issues/new/choose).
 
   - type: textarea
     id: question

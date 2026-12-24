@@ -136,10 +136,9 @@ class CheckPage:
                 "Nothing is sent until you press a button below."
             ),
         )
-        self.message_btn = _button(_("Message on Facebook…"), self.open_chat, "suggested-action")
-        self.report_btn = _button(_("Report on GitHub…"), self.open_report)
+        self.report_btn = _button(_("Report on GitHub…"), self.open_report, "suggested-action")
         self.copy_btn = _button(_("Copy result"), self.copy_report)
-        group.add(_button_row(self.message_btn, self.report_btn, self.copy_btn))
+        group.add(_button_row(self.report_btn, self.copy_btn))
         return group
 
     def run(self):

@@ -39,7 +39,7 @@ body:
     attributes:
       label: Toàn bộ output trong terminal
       description: Dán lệnh đã chạy và toàn bộ output, từ đầu đến cuối.
-      placeholder: curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash
+      placeholder: curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --fcitx5
       render: shell
     validations:
       required: true
@@ -97,4 +97,4 @@ body:
       label: Thông tin thêm
       description: |
         Ảnh chụp màn hình và những cách đã thử.
-        Mục [Lỗi thường gặp](https://github.com/ngosen/ngosen#lỗi-thường-gặp) trong README có hướng dẫn cho lỗi extension GNOME trên Ubuntu 26.04 và lỗi trong VS Code.
+        Mục [Lỗi thường gặp](https://github.com/minhmoi07/ngosen-personal-mint#lỗi-thường-gặp) trong README có hướng dẫn cho lỗi extension GNOME trên Ubuntu 26.04 và lỗi trong VS Code.

@@ -15,9 +15,9 @@ ON, OFF, UNKNOWN = "on", "off", "unknown"
 # Nix and other installs that no repository updates; the page then shows only the version.
 NONE = ""
 
-APT_URL = "https://ngosen.github.io/ngosen/apt"
-COPR_URL = "copr.fedorainfracloud.org/results/nguyenphi/ngosen"
-ZYPPER_URL = "ngosen.github.io/ngosen/opensuse"
+APT_URL = ""
+COPR_URL = ""
+ZYPPER_URL = ""
 PACMAN_SECTION = "ngosen"
 # The AUR's prebuilt package, which pacman never replaces with the repository's fcitx5-ngosen.
 AUR_PACKAGE = "var/lib/pacman/local/fcitx5-ngosen-bin-[0-9]*"
@@ -29,12 +29,16 @@ _RPM_DISABLED = ("0", "false", "no", "off")
 
 
 def _same_uri(uri, want):
+    if not want:
+        return False
     # install.sh drops one trailing slash, not all of them.
     return uri.removesuffix("/") == want.removesuffix("/")
 
 
 def _under(baseurl, url):
     """baseurl is url or a path below it, not a sibling such as ngosen-next."""
+    if not url:
+        return False
     start = baseurl.find(url)
     return start >= 0 and baseurl[start + len(url) : start + len(url) + 1] in ("", "/")
 
@@ -176,22 +180,5 @@ def _distro_package():
 
 
 def state(root="/", program=__file__, distro=None):
-    """ON as soon as one file enables the repository, even when another could not be read."""
-    if distro is None:
-        distro = _distro_package()
-    if distro or os.path.realpath(program).startswith("/nix/store/"):
-        return NONE
-    if glob.glob(os.path.join(root, AUR_PACKAGE)):
-        return NONE
-    found = _pacman_state(root)
-    if found == ON:
-        return ON
-    for path, enables in _candidates(root):
-        if not os.path.exists(path):
-            continue
-        try:
-            if enables(_read(path)):
-                return ON
-        except OSError:
-            found = UNKNOWN
-    return found
+    """Personal frozen build: never subscribes to upstream update repositories."""
+    return NONE

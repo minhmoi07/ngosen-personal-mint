@@ -1,0 +1,126 @@
+name: Build & Release Personal Mint
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (optional; defaults to personal-<version> from debian/changelog)"
+        required: false
+        type: string
+  push:
+    tags:
+      - 'personal-*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build-deb:
+    name: DEB [${{ matrix.codename }}]
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distro: ubuntu:24.04
+            codename: noble
+          - distro: debian:12
+            codename: bookworm
+          - distro: debian:13
+            codename: trixie
+          - distro: ubuntu:26.04
+            codename: resolute
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare debian directory
+        run: cp -r packaging/debian debian
+
+      - name: Build DEB
+        uses: jtdor/build-deb-action@473136f14a42a231124c1f7cefaedfe941203c38 # v1.9.1
+        with:
+          docker-image: ${{ matrix.distro }}
+          buildpackage-opts: >-
+            --build=binary --no-sign
+
+      - name: Upload DEB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: deb-${{ matrix.codename }}
+          path: debian/artifacts/*.deb
+          retention-days: 7
+
+  release:
+    name: Publish GitHub Release
+    needs: build-deb
+    if: always() && needs.build-deb.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download DEB artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: deb-*
+          path: artifacts/
+
+      - name: Collect release files and SHA256SUMS
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          if [ ! -d artifacts/deb-noble ]; then
+            echo "::error::Required Linux Mint 22 target (deb-noble) did not produce an artifact"
+            exit 1
+          fi
+          found=0
+          for dir in artifacts/deb-*; do
+            [ -d "$dir" ] || continue
+            codename=${dir##*/deb-}
+            deb=$(find "$dir" -maxdepth 1 -type f -name 'fcitx5-ngosen_*_amd64.deb' | head -n 1)
+            if [ -z "$deb" ]; then
+              echo "Skipping $codename (no fcitx5-ngosen_*_amd64.deb found)"
+              continue
+            fi
+            cp "$deb" "dist/$(basename "$deb" _amd64.deb)_${codename}_amd64.deb"
+            found=$((found + 1))
+          done
+          if [ "$found" -eq 0 ] || ! ls dist/fcitx5-ngosen_*_noble_amd64.deb >/dev/null 2>&1; then
+            echo "::error::Missing required dist/fcitx5-ngosen_*_noble_amd64.deb"
+            exit 1
+          fi
+          (cd dist && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS . && chmod 644 SHA256SUMS)
+          ls -la dist
+          cat dist/SHA256SUMS
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          TAG="$INPUT_TAG"
+          if [ -z "$TAG" ] && [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="$GITHUB_REF_NAME"
+          fi
+          if [ -z "$TAG" ]; then
+            deb_ver=$(sed -n '1s/^[^(]*(\([^)]*\)).*/\1/p' packaging/debian/changelog)
+            TAG="personal-${deb_ver#*:}"
+          fi
+          echo "Publishing release tag: $TAG"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --latest --title "Ngó Sen Personal Mint ($TAG)"
+          else
+            gh release create "$TAG" dist/* \
+              --latest \
+              --title "Ngó Sen Personal Mint ($TAG)" \
+              --notes "Personal build from minhmoi07/ngosen-personal-mint (detached from upstream)."
+          fi
