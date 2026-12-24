@@ -8,7 +8,7 @@ APP_ID = "io.github.ngosen.NgoSen.Settings"
 LOGO = APP_ID
 
 # (light, dark) pairs; the dark shade keeps light text readable on it.
-ENAMEL = ("#1c6b5f", "#247b6c")
+ENAMEL = ("#167422", "#2e8b38")
 ON_ENAMEL = "#f0f5ee"
 
 REPO_URL = "https://github.com/minhmoi07/ngosen-personal-mint"

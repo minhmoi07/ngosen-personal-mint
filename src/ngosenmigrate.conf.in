@@ -1,5 +1,5 @@
 [Addon]
-Name=Ngó Sen settings migration
+Name=SenMint settings migration
 Category=Module
 Version=@PROJECT_VERSION@
 Library=libngosenmigrate

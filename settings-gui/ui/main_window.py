@@ -78,7 +78,7 @@ class NgoSenSettingsWindow(QMainWindow):
 
     def __init__(self, dbus_handler=None):
         super().__init__()
-        self.setWindowTitle(_("Ngó Sen Settings"))
+        self.setWindowTitle(_("SenMint Settings"))
 
         self.dbus_handler = dbus_handler or NgoSenDBusHandler()
         self._pages = []
@@ -183,7 +183,7 @@ class NgoSenSettingsWindow(QMainWindow):
 
         # No logo here: the window manager already draws the app icon in the title bar above.
         header = QHBoxLayout()
-        wordmark = QLabel("Ngó Sen")
+        wordmark = QLabel("SenMint")
         wordmark.setObjectName("Wordmark")
         wordmark.setFont(brand.sized_font(22))
         header.addWidget(wordmark)

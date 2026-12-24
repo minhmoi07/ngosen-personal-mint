@@ -1,3 +1,11 @@
+fcitx5-ngosen (1:1.21.0-1+mint2) unstable; urgency=medium
+
+  * Rename display branding to SenMint and replace app/tray icons with SenMint lotus logo.
+  * Hide input method toggle popup OSD on language switch.
+  * Disable auto-restore, lock key, retype-after-switch, retone-selection, misspelling fix, and learning by default (keep raw word after / enabled).
+
+ -- minhmoi07 <minhmoc299@gmail.com>  Thu, 24 Dec 2026 12:30:00 +0100
+
 fcitx5-ngosen (1:1.21.0-1+mint1) unstable; urgency=medium
 
   * Personal Linux Mint/Debian/Ubuntu build detached from upstream ngosen/ngosen.

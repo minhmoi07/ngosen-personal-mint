@@ -674,7 +674,7 @@ def version_line(facts):
             "versions; the problem you hit may already be fixed."
         )
         return text.format(version), UPDATE_GUIDE_URL
-    return f"Ngó Sen {version}", None
+    return f"SenMint {version}", None
 
 
 def copied_text(command):

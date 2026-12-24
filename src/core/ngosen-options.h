@@ -29,7 +29,7 @@ namespace ngosen {
         int         bracketTransform               = 0;
         std::string timeFormat                     = "%H:%M";
         std::string dateFormat                     = "%d/%m/%Y";
-        bool        autoNonVnRestore               = true;
+        bool        autoNonVnRestore               = false;
         bool        ddFreeStyle                    = true; // users get no choice, tests pin one
         bool        backspaceRemovesTone           = false;
         bool        enableMacro                    = true;
@@ -37,23 +37,23 @@ namespace ngosen {
         bool        capitalizeMacro                = true;
         bool        chatShorthand                  = false;
         bool        chatShorthandInTerminals       = false;
-        LockWordKey lockWordKey                    = LockWordKey::Ctrl;
+        LockWordKey lockWordKey                    = LockWordKey::None;
         bool        autoCapitalizeAfterPunctuation = false;
         bool        capitalizeStartOfText          = false; // follows autoCapitalizeAfterPunctuation
         bool        doubleSpaceToPeriod            = false;
         bool        doubleHyphenToEmDash           = false;
         bool        shortFinals                    = false; // g, h, k end a word for ng, nh, ch
         bool        shortOnsets                    = false; // z, f, j, q start a word for đ, ph, gi, qu
-        bool        retypeAfterSwitch              = true;
-        bool        retoneSelection                = true;
+        bool        retypeAfterSwitch              = false;
+        bool        retoneSelection                = false;
         bool        rawWordAfterSlash              = true;
         bool        guessDiacritics                = false;
-        bool        fixMisspellings                = true;
+        bool        fixMisspellings                = false;
         bool        fixTypos                       = false;
         bool        wideFixing                     = true;
         int         guessFixStrength               = 2; // 0 cautious to 2 strong; users get no choice, tests pin one
         bool        guessInTerminals               = false;
-        bool        learnDiacritics                = true;
+        bool        learnDiacritics                = false;
         int         keepAfter                      = 1; // once, two or three times; users get two
 
         // The conversion hotkey: charsets as named by GetCharsetNames, and ConvertText's letter case.

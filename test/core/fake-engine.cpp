@@ -79,8 +79,14 @@ namespace ngosen::test {
         static const bool initialized = (Init(), true);
         (void)initialized;
         // Tests of plain typing should not depend on the guessing table; those that guess turn it on.
-        options_.guessDiacritics = false;
-        options_.fixTypos        = false;
+        options_.autoNonVnRestore  = true;
+        options_.lockWordKey       = LockWordKey::Ctrl;
+        options_.retypeAfterSwitch = true;
+        options_.retoneSelection   = true;
+        options_.fixMisspellings   = true;
+        options_.learnDiacritics   = true;
+        options_.guessDiacritics   = false;
+        options_.fixTypos          = false;
         // Wide fixing has its own tests in the Rust core; these pin what normal fixing does.
         options_.wideFixing = false;
 

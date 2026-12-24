@@ -94,6 +94,7 @@ int main() {
     config.setValueByPath("Mode", "Sen");
     config.setValueByPath("VietnameseOn", "True");
     config.setValueByPath("InputMethod", "Telex");
+    config.setValueByPath("RetypeAfterSwitch", "True");
     engine.setConfig(config);
     fcitx::InputMethodEntry entry("ngosen", "Ngó Sen", "vi", "ngosen");
 
@@ -131,6 +132,7 @@ int main() {
     // Ngó Sen alone in the group: English is its own, and its toggle key offers the retype.
     fcitx::RawConfig english;
     english.setValueByPath("VietnameseOn", "False");
+    english.setValueByPath("RetypeAfterSwitch", "True");
     engine.setConfig(english);
     auto field = std::make_unique<TestInputContext>(&testInstance.instance, "kate");
     field->setCapabilityFlags(fcitx::CapabilityFlag::SurroundingText);
@@ -152,6 +154,7 @@ int main() {
     fcitx::RawConfig ctrlSpace;
     ctrlSpace.setValueByPath("ToggleKey/0", "Control+space");
     ctrlSpace.setValueByPath("VietnameseOn", "False");
+    ctrlSpace.setValueByPath("RetypeAfterSwitch", "True");
     engine.setConfig(ctrlSpace);
     auto writer = std::make_unique<TestInputContext>(&testInstance.instance, "kwrite");
     writer->setCapabilityFlags(fcitx::CapabilityFlag::SurroundingText);

@@ -115,7 +115,7 @@ endfunction()
 # Each Vietnamese icon, its ring and its marked name: the "-legacy" goes after the base name, so
 # the engine adds the style suffix to it as to the plain name.
 set(NGOSEN_LEGACY_ICONS
-    "fcitx-ngosen|#1c6b5f|TRUE|fcitx-ngosen-legacy"
+    "fcitx-ngosen|#f7fcf5|TRUE|fcitx-ngosen-legacy"
     "fcitx-ngosen-default|#202020|FALSE|fcitx-ngosen-legacy-default"
     "fcitx-ngosen-default-black|#1f1f1f|FALSE|fcitx-ngosen-legacy-default-black"
     "fcitx-ngosen-text-vi-default|#202020|FALSE|fcitx-ngosen-text-vi-legacy-default"

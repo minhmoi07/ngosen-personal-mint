@@ -37,7 +37,7 @@ namespace {
         c.setValueByPath("BracketTransform", "Non-Start");
         c.setValueByPath("TimeFormat", "%H:%M:%S");
         c.setValueByPath("DateFormat", "%Y-%m-%d");
-        c.setValueByPath("AutoNonVnRestore", "False");
+        c.setValueByPath("AutoNonVnRestore", "True");
         c.setValueByPath("EnableMacro", "False");
         c.setValueByPath("EnableMacroInOffMode", "True");
         c.setValueByPath("CapitalizeMacro", "False");
@@ -49,11 +49,11 @@ namespace {
         c.setValueByPath("ShortFinals", "True");
         c.setValueByPath("ShortOnsets", "True");
         c.setValueByPath("RawWordAfterSlash", "False");
-        c.setValueByPath("FixMisspellings", "False");
+        c.setValueByPath("FixMisspellings", "True");
         c.setValueByPath("GuessDiacritics", "True");
         c.setValueByPath("GuessInTerminals", "True");
         c.setValueByPath("ChatShorthandInTerminals", "True");
-        c.setValueByPath("LearnDiacritics", "False");
+        c.setValueByPath("LearnDiacritics", "True");
         return c;
     }
 

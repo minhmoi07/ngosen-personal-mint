@@ -117,10 +117,10 @@ jobs:
           echo "Publishing release tag: $TAG"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
-            gh release edit "$TAG" --latest --title "Ngó Sen Personal Mint ($TAG)"
+            gh release edit "$TAG" --latest --title "SenMint ($TAG)"
           else
             gh release create "$TAG" dist/* \
               --latest \
-              --title "Ngó Sen Personal Mint ($TAG)" \
+              --title "SenMint ($TAG)" \
               --notes "Personal build from minhmoi07/ngosen-personal-mint (detached from upstream)."
           fi

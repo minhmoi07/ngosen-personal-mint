@@ -65,7 +65,7 @@ ChatShorthandInTerminals=False
 
 # Key to Keep the Word as Typed
 # Values: Disabled | Shift | Ctrl | Alt
-LockWordModifier=Ctrl
+LockWordModifier=Disabled
 
 # Capitalize the start of a sentence or line
 AutoCapitalizeAfterPunctuation=False
@@ -82,10 +82,10 @@ ShortFinals=False
 # One key for đ, ph, gi and qu at the start of a word
 ShortOnsets=False
 
-RetypeAfterSwitch=True
+RetypeAfterSwitch=False
 
 # Change the tone of a selected word
-RetoneSelection=True
+RetoneSelection=False
 
 RawWordAfterSlash=True
 
@@ -93,7 +93,7 @@ RawWordAfterSlash=True
 GuessDiacritics=False
 
 # Fix mixed-up hỏi and ngã
-FixMisspellings=True
+FixMisspellings=False
 
 # Fix mistyped words
 FixTypos=False
@@ -101,10 +101,10 @@ FixTypos=False
 GuessInTerminals=False
 
 # Learn from what you type
-LearnDiacritics=True
+LearnDiacritics=False
 
 # Auto Restore Invalid Words
-AutoNonVnRestore=True
+AutoNonVnRestore=False
 
 ModernStyle=True
 

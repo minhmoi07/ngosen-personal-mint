@@ -86,11 +86,11 @@ usage() {
     say "  --yes        không hỏi lại trước khi cài hay gỡ; máy chưa có bản nào thì cài bản fcitx5"
     say "  --fcitx5     cài bản fcitx5, không hỏi chọn bản"
     say "  --ibus       cài bản IBus: gõ qua IBus, không cần fcitx5, không hỏi chọn bản"
-    say "  --no-repo    không thêm repo Ngó Sen (cần có repo để nhận version mới khi cập nhật hệ thống)"
+    say "  --no-repo    không thêm repo SenMint (cần có repo để nhận version mới khi cập nhật hệ thống)"
     say "  --no-setup   chỉ cài gói, không tự đặt bộ gõ cho tài khoản này"
     say "  --no-settings-window"
     say "               không cài Qt hay GTK cho cửa sổ cài đặt; đổi cài đặt trong ~/.config/fcitx5/conf/ngosen.conf"
-    say "  --uninstall  gỡ Ngó Sen và trả lại những gì lệnh cài đã đổi"
+    say "  --uninstall  gỡ SenMint và trả lại những gì lệnh cài đã đổi"
 }
 
 ibus_unsupported() {
@@ -201,7 +201,7 @@ detect_distribution() {
     fi
 
     # Ubuntu 22.04 (and Linux Mint 21) had packages up to 1.6.4.
-    [ "$codename" = jammy ] && die "Ngó Sen từ 1.7.0 cần Ubuntu 24.04 trở lên (Linux Mint 22 trở lên)."
+    [ "$codename" = jammy ] && die "SenMint từ 1.7.0 cần Ubuntu 24.04 trở lên (Linux Mint 22 trở lên)."
     unsupported "${id:-bản phân phối này} ${codename:-$version}"
 }
 
@@ -265,7 +265,7 @@ pick_edition() {
     [ "$assume_yes" -eq 0 ] && ibus_edition_fits && has_ibus_package || return 0
     { exec 3</dev/tty; } 2>/dev/null || return 0
     say ""
-    say "Ngó Sen có hai bản cho máy này, chung lõi gõ nên tính năng như nhau; chọn bản nào là tuỳ thích."
+    say "SenMint có hai bản cho máy này, chung lõi gõ nên tính năng như nhau; chọn bản nào là tuỳ thích."
     say "Cả hai đổi Anh/Việt bằng Ctrl+Shift."
     say ""
     say "  1) Bản fcitx5"
@@ -331,7 +331,7 @@ check_other_edition() {
     fi
     is_package_installed "$other" || return 0
     say ""
-    say "Máy đang có $name của Ngó Sen (gói $other)."
+    say "Máy đang có $name của SenMint (gói $other)."
     case "$manager" in
         apt | dnf) ;;
         *)
@@ -378,11 +378,11 @@ show_plan() {
         step "giữ gói $aur_package đang có từ AUR. Cập nhật gói đó bằng công cụ AUR, ví dụ:" \
             "yay -S $aur_package"
     else
-        step "cài Ngó Sen $name bằng $manager, từ gói:" "$RELEASE_URL/$1"
+        step "cài SenMint $name bằng $manager, từ gói:" "$RELEASE_URL/$1"
     fi
     local distro_version
     if distro_version=$(distro_package_version); then
-        step "thay gói fcitx5-ngosen $distro_version của distro bằng gói Ngó Sen. Từ đó apt chỉ lấy" \
+        step "thay gói fcitx5-ngosen $distro_version của distro bằng gói SenMint. Từ đó apt chỉ lấy" \
             "version mới từ Ngó Sen, kể cả khi distro có version mới hơn. Cách quay lại gói của distro:" \
             "$DISTRO_GUIDE"
         if ! wants_repo; then
@@ -399,7 +399,7 @@ show_plan() {
         else
             step "không chép cài đặt của bản IBus sang: muốn mang theo thì sao lưu trong cửa sổ cài đặt" \
                 "của bản IBus trước, rồi khôi phục ở bản này"
-            step "bỏ nguồn nhập \"Tiếng Việt (Ngó Sen)\" của bản IBus khỏi tài khoản này; tài khoản khác" \
+            step "bỏ nguồn nhập \"Tiếng Việt (SenMint)\" của bản IBus khỏi tài khoản này; tài khoản khác" \
                 "tự bỏ trong Cài đặt GNOME"
         fi
     elif [ "$edition" = fcitx5 ]; then
@@ -415,16 +415,16 @@ show_plan() {
         step "gỡ nguồn apt Ngó Sen gốc (ngosen.github.io) để hệ thống không tự cập nhật từ repo gốc nữa"
     fi
     if wants_repo && apt_repo_missing; then
-        step "thêm repo Ngó Sen để nhận version mới khi cập nhật hệ thống (bỏ qua bằng --no-repo)"
+        step "thêm repo SenMint để nhận version mới khi cập nhật hệ thống (bỏ qua bằng --no-repo)"
     fi
     say "Gỡ bằng --uninstall thì trả lại những gì lệnh đã đổi."
 }
 
 show_session_plan() {
     if wants_gnome_setup && [ "$edition" = ibus ]; then
-        step "thêm \"Tiếng Việt (Ngó Sen)\" vào nguồn nhập của GNOME cho tài khoản này"
+        step "thêm \"Tiếng Việt (SenMint)\" vào nguồn nhập của GNOME cho tài khoản này"
     elif wants_ibus_x11_setup; then
-        step "đặt IBus và Ngó Sen làm bộ gõ cho tài khoản này"
+        step "đặt IBus và SenMint làm bộ gõ cho tài khoản này"
     elif wants_gnome_setup; then
         # Only an earlier setup leaves this file; without it the account is about to get the changes.
         [ -e "$(config_home)/environment.d/90-ngosen.conf" ] ||
@@ -436,7 +436,7 @@ show_session_plan() {
     elif wants_x11_setup; then
         step "đặt fcitx5 làm bộ gõ cho tài khoản này"
     elif wants_sway_hyprland_setup; then
-        step "thêm Ngó Sen vào danh sách bộ gõ của fcitx5 và bật fcitx5. Nếu danh sách chỉ có một bàn" \
+        step "thêm SenMint vào danh sách bộ gõ của fcitx5 và bật fcitx5. Nếu danh sách chỉ có một bàn" \
             "phím thì Ngó Sen thay bàn phím đó. File cấu hình của desktop được giữ nguyên."
     fi
 }
@@ -454,7 +454,7 @@ remove_ibus_source() {
         awk 'NR > 1 { printf ", " } { printf "%s", $0 }' || true)
     kept=${kept:+[$kept]}
     gsettings set org.gnome.desktop.input-sources sources "${kept:-@a(ss) []}" &&
-        say "Đã bỏ nguồn nhập \"Tiếng Việt (Ngó Sen)\" của bản IBus khỏi tài khoản này."
+        say "Đã bỏ nguồn nhập \"Tiếng Việt (SenMint)\" của bản IBus khỏi tài khoản này."
 }
 
 confirm() {
@@ -778,23 +778,23 @@ add_apt_repo() {
     own_apt_list && own=1
     if found=$(apt_repo_file /etc/apt "$REPO_URL/apt"); then
         if [ "$found" != "$APT_LIST" ] || [ "$own" -eq 0 ] || apt_list_has_suite; then
-            say "Repo Ngó Sen đã có trong $found."
+            say "Repo SenMint đã có trong $found."
             return 0
         fi
     elif [ "$own" -eq 0 ]; then
         for found in "$APT_LIST" "$APT_KEYRING"; do
             if [ -e "$found" ]; then
-                say "Chưa thêm repo Ngó Sen: $found đã có sẵn nhưng repo chưa bật. Xem $UPDATE_GUIDE"
+                say "Chưa thêm repo SenMint: $found đã có sẵn nhưng repo chưa bật. Xem $UPDATE_GUIDE"
                 return 1
             fi
         done
     fi
     if ! fetch -sS -o "$key" "$REPO_URL/apt/ngosen.gpg"; then
-        say "Không tải được key của repo Ngó Sen, chưa thêm repo."
+        say "Không tải được key của repo SenMint, chưa thêm repo."
         return 1
     fi
     if [ "$(sha256sum "$key" | cut -d' ' -f1)" != "$REPO_KEY_SHA256" ]; then
-        say "Mã băm của key tải về không đúng, chưa thêm repo Ngó Sen."
+        say "Mã băm của key tải về không đúng, chưa thêm repo SenMint."
         return 1
     fi
     printf '%s\ndeb [signed-by=%s] %s %s main\n' "$APT_LIST_MARK" "$APT_KEYRING" "$REPO_URL/apt" "$repo_suite" >"$list"
@@ -809,11 +809,11 @@ add_apt_repo() {
         else
             as_root rm -f "$APT_LIST" "$APT_KEYRING"
         fi
-        say "Không thêm được repo Ngó Sen (xem lỗi ở trên); Ngó Sen vẫn đã cài."
+        say "Không thêm được repo SenMint (xem lỗi ở trên); SenMint vẫn đã cài."
         return 1
     fi
     repo_added=1
-    say "Đã thêm repo Ngó Sen: version mới sẽ tới khi cập nhật hệ thống."
+    say "Đã thêm repo SenMint: version mới sẽ tới khi cập nhật hệ thống."
     if ! { printf 'apt\n' && sha256sum "$APT_LIST" "$APT_KEYRING"; } >"$record" ||
         ! as_root install -D -o root -g root -m 644 "$record" "$REPO_RECORD"; then
         say "Không ghi được $REPO_RECORD; lệnh gỡ sẽ để lại repo."
@@ -828,19 +828,19 @@ remove_ngosen_repo() {
     local edition
     for edition in ibus-ngosen wl-ngosen; do
         if is_package_installed "$edition"; then
-            say "Giữ repo Ngó Sen vì $edition còn nhận version mới từ đó."
+            say "Giữ repo SenMint vì $edition còn nhận version mới từ đó."
             return 0
         fi
     done
     # A file the user already deleted is no reason to keep the other one.
     if ! sed 1d "$REPO_RECORD" | sha256sum --quiet --ignore-missing -c - >/dev/null 2>&1 &&
         { [ -e "${files[0]}" ] || [ -e "${files[1]}" ]; }; then
-        say "Giữ repo Ngó Sen vì tệp repo hoặc key đã bị sửa sau khi cài. Gỡ tay:  sudo rm ${files[*]}"
+        say "Giữ repo SenMint vì tệp repo hoặc key đã bị sửa sau khi cài. Gỡ tay:  sudo rm ${files[*]}"
         return 0
     fi
     as_root rm -f "${files[@]}" "$REPO_RECORD"
     as_root rmdir --ignore-fail-on-non-empty "$(dirname "$REPO_RECORD")"
-    say "Đã gỡ repo Ngó Sen."
+    say "Đã gỡ repo SenMint."
 }
 
 # The session setup below changes only the invoking user's files, so it runs without sudo and
@@ -1368,7 +1368,7 @@ toggle_key_name() {
 
 report_dropped_keyboard() {
     if [ "$keyboard_dropped" -eq 1 ]; then
-        say "Ngó Sen giờ là bộ gõ duy nhất trong fcitx5. Bấm $(toggle_key_name) để chuyển tiếng Anh/Việt."
+        say "SenMint giờ là bộ gõ duy nhất trong fcitx5. Bấm $(toggle_key_name) để chuyển tiếng Anh/Việt."
     fi
 }
 
@@ -1420,7 +1420,7 @@ add_ngosen_to_profile() {
             sed -i '/^\[Groups\/0\]$/,/^\[/ s/^DefaultIM=keyboard-.*/DefaultIM=ngosen/' "$profile"
         fi
     fi
-    session_changes+=("thêm Ngó Sen vào danh sách bộ gõ")
+    session_changes+=("thêm SenMint vào danh sách bộ gõ")
 }
 
 # fcitx5 writes its profile back when it exits, so it is stopped before the profile is edited.
@@ -1630,9 +1630,9 @@ report_other_input_methods() {
     trigger=$(key_display_name "$(fcitx5_trigger_key)")
     say "Xong. fcitx5 đang chạy."
     if [ "$default" = ngosen ]; then
-        say "Máy còn bộ gõ khác, nên bấm $trigger để bật Ngó Sen. Sau đó bấm $(toggle_key_name) để chuyển qua lại tiếng Việt và tiếng Anh."
+        say "Máy còn bộ gõ khác, nên bấm $trigger để bật SenMint. Sau đó bấm $(toggle_key_name) để chuyển qua lại tiếng Việt và tiếng Anh."
     else
-        say "Bộ gõ mặc định vẫn là $default, bấm $trigger để bật. Muốn chuyển sang Ngó Sen:  fcitx5-remote -s ngosen"
+        say "Bộ gõ mặc định vẫn là $default, bấm $trigger để bật. Muốn chuyển sang SenMint:  fcitx5-remote -s ngosen"
     fi
 }
 
@@ -1722,9 +1722,9 @@ report_session_changes() {
     if [ "${#session_changes[@]}" -eq 0 ]; then
         report_dropped_keyboard
         if [ "$fcitx5_current" -eq 1 ] && { [ "$repo_added" -eq 1 ] || [ "$other_removed" -eq 1 ]; }; then
-            say "Xong. Ngó Sen đã là bản này và đã đặt xong."
+            say "Xong. SenMint đã là bản này và đã đặt xong."
         elif [ "$fcitx5_current" -eq 1 ]; then
-            say "Xong. Ngó Sen đã là bản này và đã đặt xong, không có gì thay đổi."
+            say "Xong. SenMint đã là bản này và đã đặt xong, không có gì thay đổi."
         elif [ "$fcitx5_reloaded" -eq 1 ]; then
             say "Xong. fcitx5 đã nạp bản mới, gõ được ngay."
         else
@@ -1732,12 +1732,12 @@ report_session_changes() {
         fi
         return
     fi
-    say "Đã đặt fcitx5 và Ngó Sen làm bộ gõ:"
+    say "Đã đặt fcitx5 và SenMint làm bộ gõ:"
     for change in "${session_changes[@]}"; do
         say "  - $change"
     done
     if [ "$keyboard_dropped" -eq 1 ]; then
-        say "  - Ngó Sen là bộ gõ duy nhất trong fcitx5"
+        say "  - SenMint là bộ gõ duy nhất trong fcitx5"
     fi
     say ""
     say "Xong. Đăng xuất rồi đăng nhập lại là gõ được tiếng Việt."
@@ -1887,7 +1887,7 @@ ibus_engine_list() {
 add_ibus_source() {
     local sources layout
     if ! sources=$(ibus_source_list); then
-        say "Chưa thêm được Ngó Sen; thêm tay ở Cài đặt › Bàn phím › Nguồn nhập."
+        say "Chưa thêm được SenMint; thêm tay ở Cài đặt › Bàn phím › Nguồn nhập."
         return 0
     fi
     case "$sources" in
@@ -1901,14 +1901,14 @@ add_ibus_source() {
     esac
     gsettings set org.gnome.desktop.input-sources sources "$sources"
     note_change "input source ibus ngosen"
-    session_changes+=("thêm Ngó Sen vào nguồn nhập của GNOME")
+    session_changes+=("thêm SenMint vào nguồn nhập của GNOME")
 }
 
 # Outside GNOME ibus-daemon loads the engines in this list when it starts.
 add_ibus_engine() {
     local engines
     if ! engines=$(ibus_engine_list); then
-        say "Chưa thêm được Ngó Sen; thêm tay ở IBus Preferences (ibus-setup)."
+        say "Chưa thêm được SenMint; thêm tay ở IBus Preferences (ibus-setup)."
         return 0
     fi
     case "$engines" in
@@ -1919,7 +1919,7 @@ add_ibus_engine() {
     esac
     gsettings set org.freedesktop.ibus.general preload-engines "$engines"
     note_change "ibus engine ngosen"
-    session_changes+=("thêm Ngó Sen vào danh sách bộ gõ của IBus")
+    session_changes+=("thêm SenMint vào danh sách bộ gõ của IBus")
 }
 
 # Cinnamon keeps Super for its menu, so IBus's default Super+Space never reaches IBus.
@@ -1988,14 +1988,14 @@ setup_ibus_x11_session() {
     add_ibus_engine
     add_ibus_trigger
     if [ "${#session_changes[@]}" -gt 0 ]; then
-        say "Đã đặt IBus và Ngó Sen làm bộ gõ:"
+        say "Đã đặt IBus và SenMint làm bộ gõ:"
         for change in "${session_changes[@]}"; do
             say "  - $change"
         done
         say ""
     fi
     say "Xong. Đăng xuất rồi đăng nhập lại là gõ được tiếng Việt."
-    say "Nhấp Ctrl+Shift để đổi Anh/Việt. Ctrl+Space chuyển giữa Ngó Sen và các bộ gõ khác của IBus."
+    say "Nhấp Ctrl+Shift để đổi Anh/Việt. Ctrl+Space chuyển giữa SenMint và các bộ gõ khác của IBus."
     say "Tài khoản khác trên máy này: đăng nhập vào tài khoản đó rồi chạy lại lệnh cài."
 }
 
@@ -2007,13 +2007,13 @@ undo_ibus_session() {
         updated=$(printf '%s' "$sources" | sed "s/, ('ibus', 'ngosen')//; s/('ibus', 'ngosen'), //; s/('ibus', 'ngosen')//")
         [ "$updated" = "[]" ] && updated="@a(ss) []"
         gsettings set org.gnome.desktop.input-sources sources "$updated"
-        say "  - bỏ Ngó Sen khỏi nguồn nhập"
+        say "  - bỏ SenMint khỏi nguồn nhập"
     fi
     if made_change "ibus engine ngosen" && sources=$(ibus_engine_list); then
         updated=$(printf '%s' "$sources" | sed "s/, 'ngosen'//; s/'ngosen', //; s/'ngosen'//")
         [ "$updated" = "[]" ] && updated="@as []"
         gsettings set org.freedesktop.ibus.general preload-engines "$updated"
-        say "  - bỏ Ngó Sen khỏi danh sách bộ gõ của IBus"
+        say "  - bỏ SenMint khỏi danh sách bộ gõ của IBus"
     fi
     if made_change "ibus trigger ctrl+space" &&
         sources=$(gsettings get org.freedesktop.ibus.general.hotkey triggers 2>/dev/null); then
@@ -2085,11 +2085,11 @@ uninstall() {
     local -a remove
     pick_uninstall_edition
     set_remove_command "$package_name"
-    say "Ngó Sen sẽ được gỡ bằng: ${remove[*]}"
+    say "SenMint sẽ được gỡ bằng: ${remove[*]}"
     if wants_gnome_setup || wants_x11_setup || wants_ibus_x11_setup; then
         say "Các thay đổi lệnh cài đã làm cho tài khoản này cũng được trả lại."
     fi
-    [ ! -r "$REPO_RECORD" ] || say "Repo Ngó Sen do lệnh cài thêm cũng được gỡ, trừ khi máy còn ibus-ngosen, wl-ngosen hoặc tệp đã bị sửa."
+    [ ! -r "$REPO_RECORD" ] || say "Repo SenMint do lệnh cài thêm cũng được gỡ, trừ khi máy còn ibus-ngosen, wl-ngosen hoặc tệp đã bị sửa."
     confirm "Tiếp tục?" || {
         say "Đã dừng, chưa gỡ gì."
         exit 0
@@ -2111,7 +2111,7 @@ uninstall() {
     remove_ngosen_repo
     say ""
     if [ "$edition" = ibus ]; then
-        say "Xong. Đăng xuất rồi đăng nhập lại để gỡ hẳn Ngó Sen."
+        say "Xong. Đăng xuất rồi đăng nhập lại để gỡ hẳn SenMint."
     elif wants_x11_setup && [ "$(im_config_auto)" = fcitx5 ]; then
         # The system default picks any installed input method, and fcitx5 itself stays installed.
         say "Xong. fcitx5 vẫn còn trên máy nên vẫn tự chạy khi đăng nhập, gõ tiếng Anh như bàn phím."
@@ -2200,9 +2200,9 @@ main() {
 
     if [ "$manager" = rpm-ostree ]; then
         if [ "$edition" = ibus ]; then
-            ostree_unsupported "sudo rpm-ostree install $RELEASE_URL/$file" "Sau khi khởi động lại, thêm Ngó Sen vào Settings → Keyboard → Input Sources."
+            ostree_unsupported "sudo rpm-ostree install $RELEASE_URL/$file" "Sau khi khởi động lại, thêm SenMint vào Settings → Keyboard → Input Sources."
         fi
-        ostree_unsupported "sudo rpm-ostree install $RELEASE_URL/$file" "Sau khi khởi động lại, mở 'Fcitx5 Configuration' và thêm Ngó Sen."
+        ostree_unsupported "sudo rpm-ostree install $RELEASE_URL/$file" "Sau khi khởi động lại, mở 'Fcitx5 Configuration' và thêm SenMint."
     fi
 
     check_other_edition
@@ -2244,7 +2244,7 @@ main() {
             say "Xong. Lệnh cài chưa tự đặt được bản IBus trên desktop này; tự đặt như sau:"
             command -v im-config >/dev/null 2>&1 &&
                 say "  - chạy im-config -n ibus để app dùng IBus thay bộ gõ đang dùng"
-            say "  - mở IBus Preferences (ibus-setup) và thêm Tiếng Việt (Ngó Sen) vào danh sách bộ gõ"
+            say "  - mở IBus Preferences (ibus-setup) và thêm Tiếng Việt (SenMint) vào danh sách bộ gõ"
             say "  - đăng xuất rồi đăng nhập lại"
         fi
         return
@@ -2279,9 +2279,9 @@ setup_desktop() {
     if [ "$(id -u)" -ne 0 ] && reload_fcitx5; then
         report_dropped_keyboard
         if [ "$fcitx5_current" -eq 1 ] && { [ "$repo_added" -eq 1 ] || [ "$other_removed" -eq 1 ]; }; then
-            say "Xong. Ngó Sen đã là bản này."
+            say "Xong. SenMint đã là bản này."
         elif [ "$fcitx5_current" -eq 1 ]; then
-            say "Xong. Ngó Sen đã là bản này, không có gì thay đổi."
+            say "Xong. SenMint đã là bản này, không có gì thay đổi."
         else
             say "Xong. fcitx5 đã nạp bản mới, gõ được ngay."
         fi
@@ -2290,7 +2290,7 @@ setup_desktop() {
     say "Xong. Việc còn lại:"
     say "  1. Khởi động lại fcitx5:  fcitx5 -rd"
     say "     KDE Wayland: đăng xuất rồi đăng nhập lại."
-    say "  2. Mở 'Fcitx5 Configuration', thêm bộ gõ Ngó Sen."
+    say "  2. Mở 'Fcitx5 Configuration', thêm bộ gõ SenMint."
     say "  3. KDE Wayland: System Settings → Virtual Keyboard → chọn 'Fcitx 5'."
 }
 
@@ -2315,13 +2315,13 @@ open_check_page() {
     # Ngó Sen is installed by now; an autostart folder it cannot write must not fail the install.
     { mkdir -p "$(config_home)/autostart" &&
         check_autostart_entry >"$(config_home)/autostart/$CHECK_AUTOSTART"; } 2>/dev/null || return 0
-    say "Lần đăng nhập sau, Ngó Sen mở trang Kiểm tra máy một lần để xem còn bước nào chưa xong."
+    say "Lần đăng nhập sau, SenMint mở trang Kiểm tra máy một lần để xem còn bước nào chưa xong."
 }
 
 # The window removes this entry when it opens. The wait leaves time for fcitx5, which its own
 # autostart entry starts at the same time.
 check_autostart_entry() {
-    printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=Ngó Sen" "NoDisplay=true" \
+    printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=SenMint" "NoDisplay=true" \
         'Exec=sh -c "sleep 10; exec fcitx5-ngosen-settings --after-install"'
 }
 

@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Ngó Sen Settings
-Comment=Configure the Ngó Sen input method
+Name=SenMint Settings
+Comment=Configure the SenMint input method
 Exec=fcitx5-ngosen-settings
 Icon=io.github.ngosen.NgoSen.Settings
 StartupWMClass=io.github.ngosen.NgoSen.Settings

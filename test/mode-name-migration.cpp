@@ -78,7 +78,7 @@ int main() {
     }
 
     // The macro skip key became the lock key; its old default, Disabled, becomes the new default.
-    for (const auto& [skip, want] : {std::pair{"Disabled", fcitx::LockWordModifier::Ctrl}, {"Shift", fcitx::LockWordModifier::Shift}, {"Alt", fcitx::LockWordModifier::Alt}}) {
+    for (const auto& [skip, want] : {std::pair{"Disabled", fcitx::LockWordModifier::Disabled}, {"Shift", fcitx::LockWordModifier::Shift}, {"Alt", fcitx::LockWordModifier::Alt}}) {
         {
             std::ofstream file(confFile, std::ios::trunc);
             file << "MacroSkipTriggerModifier=" << skip << "\n";

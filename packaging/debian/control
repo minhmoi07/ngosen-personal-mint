@@ -31,5 +31,5 @@ Architecture: any
 # file can leave both toolkits out.
 Depends: fcitx5, fcitx5-data, libxcb1, libxcb-xfixes0, libxcb-xtest0, libxcb-xinput0, python3-dbus, ${misc:Depends}, ${shlibs:Depends}, ${python3:Depends}
 Recommends: python3-gi, python3-qtpy | python3-pyqt6 | gir1.2-adw-1 (>= 1.5), python3-pyqt6 | python3-pyside6.qtwidgets | python3-pyqt5 | gir1.2-adw-1 (>= 1.5), qt6-svg-plugins | libqt6svg6 | gir1.2-adw-1 (>= 1.5)
-Description: NgoSen, a Vietnamese input method for fcitx5
- NgoSen is a Vietnamese input method for fcitx5.
+Description: SenMint, a Vietnamese input method for fcitx5
+ SenMint is a Vietnamese input method for fcitx5.

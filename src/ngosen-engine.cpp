@@ -1887,12 +1887,6 @@ namespace fcitx {
         // An app with no name is known by its context's address, which has no place in a shared log.
         recorder_.add("toggle", std::string(turnOn ? "Vietnamese" : "English") + " in " + (isStartsWith(app, "ctx_") ? "an app with no name" : app));
         setMode(mode, ic);
-#if NGOSEN_USE_MODERN_FCITX_API
-        instance_->showCustomInputMethodInformation(ic, turnOn ? "vi" : "en");
-#else
-        // Shows "Ngó Sen (OFF)" or the input method; older fcitx5 has no custom text here.
-        instance_->showInputMethodInformation(ic);
-#endif
         if (turnOn && offerRetype)
             stateFor(ic)->offerRetype();
     }

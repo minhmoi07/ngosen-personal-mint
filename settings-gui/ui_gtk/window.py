@@ -75,7 +75,7 @@ def _focus_when_opened(row):
 class Window(Adw.ApplicationWindow):
     def __init__(self, app, dbus=None):
         super().__init__(
-            application=app, title=_("Ngó Sen Settings"), default_width=900, default_height=680
+            application=app, title=_("SenMint Settings"), default_width=900, default_height=680
         )
         self.dbus = dbus or NgoSenDBusHandler()
         self.toast = None
@@ -112,7 +112,7 @@ class Window(Adw.ApplicationWindow):
         self._add_page("about", _("About"), "help-about-symbolic", pages.about_page(__version__))
 
         self.split = Adw.NavigationSplitView(min_sidebar_width=220)
-        self.split.set_sidebar(Adw.NavigationPage(title="Ngó Sen", child=self._sidebar()))
+        self.split.set_sidebar(Adw.NavigationPage(title="SenMint", child=self._sidebar()))
         content = Adw.ToolbarView(content=self.toasts)
         content.add_top_bar(self._header())
         self.content = Adw.NavigationPage(title=self.pages[0][1], child=content)
@@ -444,7 +444,7 @@ class Window(Adw.ApplicationWindow):
         _follow_layout_without_icon(header)
         mark = Gtk.Box(spacing=8)
         mark.append(Gtk.Image(icon_name=brand.LOGO, pixel_size=28))
-        mark.append(Gtk.Label(label="Ngó Sen", css_classes=["wordmark"]))
+        mark.append(Gtk.Label(label="SenMint", css_classes=["wordmark"]))
         header.pack_start(mark)
         self.sidebar = PageList()
         self.check_timer = 0

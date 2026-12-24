@@ -57,7 +57,7 @@ class AboutPage(QWidget):
             logo.setPixmap(pixmap)
             layout.addWidget(logo, alignment=Qt.AlignCenter)
 
-        title = QLabel("Ngó Sen")
+        title = QLabel("SenMint")
         title.setObjectName("Wordmark")
         title.setFont(brand.sized_font(30))
         layout.addWidget(title, alignment=Qt.AlignCenter)
