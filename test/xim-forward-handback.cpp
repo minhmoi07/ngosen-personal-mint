@@ -166,6 +166,7 @@ int main() {
     config.setValueByPath("Mode", "Sen");
     config.setValueByPath("VietnameseOn", "True");
     config.setValueByPath("InputMethod", "Telex");
+    config.setValueByPath("AutoNonVnRestore", "True");
     engine.setConfig(config);
 
     // XIM clients declare no surrounding text, so the wait is timer-only.

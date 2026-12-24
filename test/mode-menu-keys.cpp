@@ -75,6 +75,7 @@ int main() {
     config.setValueByPath("Mode", "Preedit");
     config.setValueByPath("VietnameseOn", "True");
     config.setValueByPath("InputMethod", "Telex");
+    config.setValueByPath("AutoNonVnRestore", "True");
     config.setValueByPath("ToggleScope", "Each app");
     // Saved when the menu's keys, order and typing styles could be changed.
     config.setValueByPath("ModeOrder", "Off,Preedit,Sen");
