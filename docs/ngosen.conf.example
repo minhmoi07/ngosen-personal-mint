@@ -104,7 +104,7 @@ GuessInTerminals=False
 LearnDiacritics=False
 
 # Auto Restore Invalid Words
-AutoNonVnRestore=False
+AutoNonVnRestore=True
 
 ModernStyle=True
 

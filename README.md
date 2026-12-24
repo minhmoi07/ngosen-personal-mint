@@ -4,7 +4,7 @@
 >
 > - Đổi tên hiển thị thành **SenMint** và dùng logo hoa sen xanh mint mới.
 > - Ẩn thông báo nổi khi bấm phím chuyển Anh/Việt.
-> - Mặc định tắt các cơ chế tự sửa/học chữ (`FixMisspellings`, `LearnDiacritics`, `AutoNonVnRestore`, `RetypeAfterSwitch`, `RetoneSelection`, `LockWordModifier`). Vẫn bật `RawWordAfterSlash` để gõ lệnh/đường dẫn bắt đầu bằng `/`.
+> - Mặc định tắt các cơ chế tự sửa/học chữ (`FixMisspellings`, `LearnDiacritics`, `RetypeAfterSwitch`, `RetoneSelection`, `LockWordModifier`). Vẫn bật `AutoNonVnRestore` (giữ nguyên từ tiếng Anh như `codex`) và `RawWordAfterSlash` (gõ lệnh/đường dẫn bắt đầu bằng `/`).
 >
 > Cài đặt bản `fcitx5` trên Linux Mint / Ubuntu / Debian:
 > ```bash

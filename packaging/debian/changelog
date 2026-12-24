@@ -1,3 +1,9 @@
+fcitx5-ngosen (1:1.21.0-1+mint3) unstable; urgency=medium
+
+  * Enable AutoNonVnRestore by default so non-Vietnamese words like codex stay as typed.
+
+ -- minhmoi07 <minhmoc299@gmail.com>  Thu, 24 Dec 2026 14:30:00 +0100
+
 fcitx5-ngosen (1:1.21.0-1+mint2) unstable; urgency=medium
 
   * Rename display branding to SenMint and replace app/tray icons with SenMint lotus logo.

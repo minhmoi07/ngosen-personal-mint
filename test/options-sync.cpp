@@ -37,7 +37,7 @@ namespace {
         c.setValueByPath("BracketTransform", "Non-Start");
         c.setValueByPath("TimeFormat", "%H:%M:%S");
         c.setValueByPath("DateFormat", "%Y-%m-%d");
-        c.setValueByPath("AutoNonVnRestore", "True");
+        c.setValueByPath("AutoNonVnRestore", "False");
         c.setValueByPath("EnableMacro", "False");
         c.setValueByPath("EnableMacroInOffMode", "True");
         c.setValueByPath("CapitalizeMacro", "False");

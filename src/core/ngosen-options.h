@@ -29,7 +29,7 @@ namespace ngosen {
         int         bracketTransform               = 0;
         std::string timeFormat                     = "%H:%M";
         std::string dateFormat                     = "%d/%m/%Y";
-        bool        autoNonVnRestore               = false;
+        bool        autoNonVnRestore               = true;
         bool        ddFreeStyle                    = true; // users get no choice, tests pin one
         bool        backspaceRemovesTone           = false;
         bool        enableMacro                    = true;
