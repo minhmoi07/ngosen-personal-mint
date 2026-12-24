@@ -17,22 +17,17 @@
 
 **Bộ gõ tiếng Việt cho Linux — mượt mà, tự nhiên như UniKey trên Windows.**
 
-[![Release](https://img.shields.io/github/v/release/ngosen/ngosen?label=version&color=1f6e5c)](https://github.com/ngosen/ngosen/releases/latest)
+[![Release](https://img.shields.io/github/v/release/minhmoi07/ngosen-personal-mint?label=version&color=1f6e5c)](https://github.com/minhmoi07/ngosen-personal-mint/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-1f6e5c)](LICENSE)
-[![fcitx5](https://img.shields.io/badge/fcitx5-GNOME%20%C2%B7%20KDE%20%C2%B7%20Xfce%20%C2%B7%20Sway%20%C2%B7%20Hyprland%20%C2%B7%20niri-c9a96e)](#cai-dat)
+[![fcitx5](https://img.shields.io/badge/fcitx5-Linux%20Mint%20%C2%B7%20Ubuntu%20%C2%B7%20Debian-c9a96e)](#cai-dat)
 
-[Cài đặt](#cai-dat) · [Tính năng](#tinh-nang) · [Khắc phục sự cố](#khac-phuc-su-co) · [Windows](https://github.com/ngosen/wingosen) · [CHANGELOG](CHANGELOG.md) · [Báo lỗi](https://github.com/ngosen/ngosen/issues)
+[Cài đặt](#cai-dat) · [Tính năng](#tinh-nang) · [Khắc phục sự cố](#khac-phuc-su-co) · [CHANGELOG](CHANGELOG.md) · [Báo lỗi](https://github.com/minhmoi07/ngosen-personal-mint/issues)
 
 </div>
 
 ---
 
-Ngó Sen có hai phiên bản dùng chung lõi gõ (tính năng gần như giống hệt nhau):
-
-- **fcitx5 (khuyên dùng):** Chạy tốt trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri; nhẹ RAM và luôn nhận tính năng mới sớm nhất.
-- **IBus ([ibus-ngosen](https://github.com/ngosen/ibus-ngosen)):** Tích hợp thẳng vào bộ gõ có sẵn của GNOME (và Cinnamon, Xfce, KDE khi dùng IBus). Tính năng mới đến chậm hơn một chút.
-
-> Dùng Windows? Xem bản dành cho Windows tại [wingosen](https://github.com/ngosen/wingosen).
+Bản cá nhân này chỉ dùng **fcitx5**, đã tách khỏi repo gốc `ngosen/ngosen` và đóng băng từ bản `1.21.0`. Lõi gõ tiếng Việt, từ điển và phím tắt được giữ nguyên.
 
 Cửa sổ cài đặt tự đổi theo giao diện máy (**GTK** trên GNOME/Cinnamon/Xfce, **Qt** trên KDE và các desktop khác), hỗ trợ sáng/tối, lưu ngay và có nút Hoàn tác.
 
@@ -67,7 +62,6 @@ Cửa sổ cài đặt tự đổi theo giao diện máy (**GTK** trên GNOME/Ci
 - [🗑️ Gỡ cài đặt](#go-cai-dat)
 - [🏛️ Nguồn gốc & ghi công](#nguon-goc)
 - [English](#english)
-- [⭐ Lượt sao](#luot-sao)
 
 <a id="tinh-nang"></a>
 
@@ -128,123 +122,38 @@ Chi tiết từng phiên bản xem tại [CHANGELOG.md](CHANGELOG.md).
 
 <a id="cai-tu-dong"></a>
 
-### 1. Cài đặt tự động (khuyên dùng)
-
-Hỗ trợ Fedora, Ubuntu (24.04+), Debian (12+), Kali, deepin, LMDE, Devuan, Parrot, Arch, Artix, CachyOS và openSUSE Tumbleweed (`x86_64`; có thêm `aarch64` cho Fedora, Ubuntu, Debian, Kali).
+Hỗ trợ Linux Mint 22+ / Ubuntu 24.04+ (`noble`), Ubuntu 26.04 (`resolute`), LMDE 6 / Debian 12 (`bookworm`) và LMDE 7 / Debian 13 (`trixie`), kiến trúc `amd64`.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --fcitx5
 ```
 
-Lệnh này tự tải gói đúng distro từ [release mới nhất](https://github.com/ngosen/ngosen/releases/latest), kiểm tra mã SHA-256, hỏi xác nhận rồi thiết lập theo desktop bạn đang dùng. **Chạy lại lệnh này để cập nhật** (giữ nguyên cấu hình cũ); riêng gói `-bin` từ AUR thì cập nhật bằng công cụ AUR, ví dụ `yay -Syu`.
+Lệnh này chỉ tải gói `.deb` và `SHA256SUMS` từ [release mới nhất của repo này](https://github.com/minhmoi07/ngosen-personal-mint/releases/latest), kiểm tra mã SHA-256, hỏi xác nhận rồi thiết lập theo desktop bạn đang dùng.
 
-> **Mẹo:**
-> - Máy không cần cửa sổ cài đặt (headless, Sway, i3…): thêm `-s -- --no-settings-window` vào cuối lệnh.
-> - Tự thiết lập desktop: thêm `-s -- --no-setup`.
-> - Dùng bản thử từ nhánh `next`: xem tại [Releases (next-build)](https://github.com/ngosen/ngosen/releases/tag/next-build).
+- **Tự gỡ nguồn APT gốc:** Nếu máy từng cài từ repo `ngosen/ngosen` gốc (`ngosen.github.io`), script sẽ tự gỡ nguồn đó trước khi cài để hệ thống không tự cập nhật ngoài ý muốn.
+- **Không tự đăng ký repo APT:** Bản cá nhân giữ nguyên phiên bản cho tới khi bạn tự chạy lại lệnh cài từ repo này.
+- **Giữ nguyên cấu hình cũ:** Cài đè không làm mất cấu hình trong `~/.config/fcitx5`.
+- **Chỉ hỗ trợ `--fcitx5`:** Đã tắt `--ibus` để không tải từ `ngosen/ibus-ngosen`.
+
+> **Tuỳ chọn thêm:**
+> - Máy không cần cửa sổ cài đặt: thêm `--no-settings-window` vào cuối lệnh.
+> - Tự thiết lập desktop: thêm `--no-setup` vào cuối lệnh.
 
 <details>
 <summary>Lệnh cài tự động làm gì trên từng desktop?</summary>
 
 - **GNOME:** Đặt fcitx5 thay IBus, bật extension sửa lỗi gõ và thêm [Input Method Panel](https://extensions.gnome.org/extension/261/) (để menu hiện đúng chỗ và có icon khay).
 - **KDE Plasma (Wayland):** Chọn fcitx5 tại *System Settings → Virtual Keyboard* (tự đặt `QT_IM_MODULE=fcitx` riêng cho WPS Office nếu có).
-- **Xfce, Cinnamon, MATE (X11, Debian/Ubuntu):** Dùng `im-config` đặt fcitx5 làm bộ gõ.
+- **Xfce, Cinnamon, MATE (X11, Debian/Ubuntu/Mint):** Dùng `im-config` đặt fcitx5 làm bộ gõ.
 - **Sway, Hyprland, niri:** Chạy lệnh từ terminal trong phiên desktop để dùng ngay không cần đăng xuất; lệnh sẽ in ra dòng cần dán vào config để tự chạy ở lần đăng nhập sau.
 
 </details>
 
-<a id="chon-ban"></a>
-
-### 2. Chọn bản fcitx5 hoặc IBus
-
-Khi cài lần đầu trên GNOME (hoặc Xfce, Cinnamon, MATE dùng X11 ở Debian/Ubuntu/Mint), lệnh cài sẽ hỏi chọn bản nào. Muốn chọn thẳng:
-
-```bash
-# Bản fcitx5 (khuyên dùng)
-curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --fcitx5
-
-# Bản IBus
-curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --ibus
-```
-
-<details>
-<summary>Khác biệt giữa bản IBus và cách chuyển bản</summary>
-
-- **Khác biệt:** Hai điểm nhỏ chỉ bản fcitx5 có là **Cứu dấu chữ bôi đen ở mọi app** (bản IBus chỉ hỗ trợ app X11) và **Chuyển mã trong LibreOffice**.
-- **Chuyển bản:** Hai gói không cài song song được. Khi chuyển từ fcitx5 → IBus, cấu hình gõ tắt/từ điển tự chép sang ở lần chạy đầu. Ngược lại (IBus → fcitx5), hãy sao lưu trong cài đặt IBus trước rồi khôi phục trong fcitx5.
-- Xem chi tiết tại [README của ibus-ngosen](https://github.com/ngosen/ibus-ngosen#readme).
-
-</details>
-
-<a id="trinh-quan-ly-goi"></a>
-<a id="cập-nhật-bằng-trình-quản-lý-gói"></a>
-
-### 3. Cài qua trình quản lý gói
-
-Mọi repo đều được ký bằng khóa GPG fingerprint: `6D4A 2075 F985 3BE8 F6B6 FE7E 7550 1858 158B 36CD` (Fedora COPR dùng khóa của COPR). Thay `fcitx5-ngosen` bằng `ibus-ngosen` hoặc [`wl-ngosen`](https://github.com/ngosen/wl-ngosen) nếu bạn dùng bản IBus/Wayland.
-
-**Fedora (COPR):**
-```bash
-sudo dnf copr enable nguyenphi/ngosen
-sudo dnf install fcitx5-ngosen
-```
-
-**Debian, Ubuntu, Linux Mint, MX (APT):**
-```bash
-sudo curl -fsSL -o /usr/share/keyrings/ngosen.gpg https://ngosen.github.io/ngosen/apt/ngosen.gpg
-echo "deb [signed-by=/usr/share/keyrings/ngosen.gpg] https://ngosen.github.io/ngosen/apt $(. /etc/os-release && echo ${UBUNTU_CODENAME:-$VERSION_CODENAME}) main" | sudo tee /etc/apt/sources.list.d/ngosen.list
-sudo apt update && sudo apt install fcitx5-ngosen
-```
-*(Kali thay phần `$(...)` bằng `forky`; deepin 23/25 bằng `bookworm`; LMDE/Devuan/Parrot bằng `bookworm` hoặc `trixie` tuỳ `/etc/debian_version`.)*
-
-**Arch, CachyOS, EndeavourOS (pacman / AUR):**
-```bash
-curl -fsSL https://ngosen.github.io/ngosen/arch/ngosen.asc | sudo pacman-key --add -
-sudo pacman-key --lsign-key 6D4A2075F9853BE8F6B6FE7E75501858158B36CD
-printf '\n[ngosen]\nServer = https://ngosen.github.io/ngosen/arch/$arch\n' | sudo tee -a /etc/pacman.conf
-sudo pacman -Syu fcitx5-ngosen
-```
-*(Hoặc qua AUR: `yay -S fcitx5-ngosen-bin` / `yay -S ibus-ngosen-bin` tải gói dựng sẵn; bỏ `-bin` để tự build trên máy.)*
-
-**openSUSE Tumbleweed (zypper):**
-```bash
-sudo zypper addrepo https://ngosen.github.io/ngosen/opensuse/ngosen.repo
-sudo zypper refresh && sudo zypper install fcitx5-ngosen
-```
-
-<a id="goi-cua-distro"></a>
-
-<details>
-<summary>Dùng gói <code>fcitx5-ngosen</code> riêng của Debian</summary>
-
-Debian có gói `fcitx5-ngosen` riêng (`+ds`). Nếu đang dùng repo Ngó Sen và muốn chuyển về theo gói Debian:
-```bash
-printf '%s\n' 'Package: fcitx5-ngosen' 'Pin: version /\+ds/' 'Pin-Priority: 1001' | sudo tee /etc/apt/preferences.d/ngosen-fcitx5
-sudo apt update && sudo apt install --allow-downgrades fcitx5-ngosen
-```
-Xoá file `/etc/apt/preferences.d/ngosen-fcitx5` rồi `sudo apt upgrade` nếu muốn quay lại repo Ngó Sen.
-
-</details>
-
-<a id="nixos"></a>
 <a id="cai-bang-tay"></a>
 
-### 4. NixOS & Tự build
+### Tự biên dịch từ mã nguồn
 
-**NixOS (flake):**
-```nix
-# flake.nix
-inputs.ngosen.url = "github:ngosen/ngosen";
-
-# configuration.nix
-i18n.inputMethod = {
-  enable = true;
-  type = "fcitx5";
-  fcitx5.addons = [ inputs.ngosen.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-};
-```
-
-Hướng dẫn tự biên dịch từ mã nguồn (và NixOS local clone) xem tại [TU-DUNG.md](TU-DUNG.md).
+Hướng dẫn tự build offline từ `bamboo-rs/vendor/` xem tại [TU-DUNG.md](TU-DUNG.md).
 
 <a id="thiet-lap"></a>
 <a id="thiết-lập-sau-khi-cài-package"></a>
@@ -286,13 +195,13 @@ Hướng dẫn tự biên dịch từ mã nguồn (và NixOS local clone) xem t�
 | **LibreOffice trên KDE Wayland lặp chữ khi bấm chuột** | Dùng **Gõ Sen**, hoặc ép LibreOffice chạy qua module Qt (`QT_IM_MODULE=fcitx`, cần gói `fcitx5-frontend-qt6` / `fcitx5-qt6`). |
 | **VS Code trên Ubuntu gõ ra Telex thô** | Gỡ bản Snap, cài bản `.deb` từ Microsoft hoặc Flatpak. (Nếu buộc dùng Snap, đặt `GTK_IM_MODULE=xim XMODIFIERS=@im=fcitx` trong file `.desktop`.) |
 
-**Gặp lỗi khác?** Báo tại [Issues](https://github.com/ngosen/ngosen/issues) hoặc nhắn trang [Facebook](https://www.facebook.com/profile.php?id=61595753582618) (bấm *Nhắn qua Facebook…* ở trang **Kiểm tra máy** để chép sẵn thông tin máy).
+**Gặp lỗi khác?** Báo tại [Issues](https://github.com/minhmoi07/ngosen-personal-mint/issues).
 
 <details>
 <summary>Dùng AI để chẩn đoán lỗi hoặc hỏi cách dùng</summary>
 
-- **Sửa lỗi:** *"Đọc `https://github.com/ngosen/ngosen/blob/main/docs/ai-help.md` rồi giúp tôi sửa lỗi gõ Ngó Sen."*
-- **Hỏi cách dùng:** *"Đọc `https://github.com/ngosen/ngosen/blob/main/docs/ai-guide.md`."*
+- **Sửa lỗi:** *"Đọc `https://github.com/minhmoi07/ngosen-personal-mint/blob/main/docs/ai-help.md` rồi giúp tôi sửa lỗi gõ Ngó Sen."*
+- **Hỏi cách dùng:** *"Đọc `https://github.com/minhmoi07/ngosen-personal-mint/blob/main/docs/ai-guide.md`."*
 
 </details>
 
@@ -302,10 +211,10 @@ Hướng dẫn tự biên dịch từ mã nguồn (và NixOS local clone) xem t�
 
 Gỡ tự động (hỏi xác nhận và khôi phục thiết lập desktop):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --uninstall
 ```
 
-Hoặc gỡ thủ công bằng trình quản lý gói (`sudo apt remove fcitx5-ngosen`, `sudo dnf remove fcitx5-ngosen`, `sudo pacman -R fcitx5-ngosen` hoặc `fcitx5-ngosen-bin` nếu cài gói đó từ AUR, `sudo zypper remove fcitx5-ngosen`) rồi chạy `fcitx5 -rd`. Cấu hình được giữ lại ở `~/.config/fcitx5/conf/ngosen*.conf`.
+Hoặc gỡ thủ công (`sudo apt remove fcitx5-ngosen`) rồi chạy `fcitx5 -rd`. Cấu hình được giữ lại ở `~/.config/fcitx5/conf/ngosen*.conf`.
 
 <a id="nguon-goc"></a>
 
@@ -323,19 +232,8 @@ Hoặc gỡ thủ công bằng trình quản lý gói (`sudo apt remove fcitx5-n
 
 ## English
 
-Ngó Sen is a Vietnamese input method for Linux (`fcitx5` and [IBus](https://github.com/ngosen/ibus-ngosen)), licensed under **GPL-3.0-or-later**.
+Ngó Sen is a Vietnamese input method for Linux (`fcitx5`), licensed under **GPL-3.0-or-later**. This repository (`minhmoi07/ngosen-personal-mint`) is a personal frozen fork detached from upstream `ngosen/ngosen`.
 
 It features two typing modes—**Gõ Sen** (direct typing without preedit) and **Preedit**—powered by the Rust [bamboo-core](https://github.com/bamboo-vi/bamboo-core) (MIT) by [@nguyen10t2](https://github.com/nguyen10t2), ported from Go [bamboo-core](https://github.com/BambooEngine/bamboo-core) by [@t1ld3x](https://github.com/t1ld3x). The English dictionary comes from [SCOWL](https://wordlist.aspell.net), and the diacritic prediction counts are generated by [Tim Sen](https://github.com/ngosen/timsen) (CC BY-SA 4.0).
 
 If you reuse Ngó Sen's code, keep the GPL license and notices (including when rewritten by AI). If you port its approaches to another input method, credit this repository with a link. The full documentation above is in Vietnamese.
-
-<a id="luot-sao"></a>
-
-## ⭐ Lượt sao
-
-<a href="https://www.star-history.com/#ngosen/ngosen&amp;Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ngosen/ngosen&amp;type=Date&amp;theme=dark">
-    <img alt="Biểu đồ lượt sao GitHub của Ngó Sen theo thời gian" src="https://api.star-history.com/svg?repos=ngosen/ngosen&amp;type=Date" width="600">
-  </picture>
-</a>

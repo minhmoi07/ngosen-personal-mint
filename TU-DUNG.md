@@ -68,8 +68,8 @@ bật lại trong `package.use` trước khi chạy `emerge`. Ngoài amd64, `fci
 **3. Tải mã và dựng.** Phải cài vào `/usr`, vì fcitx5 tìm bộ gõ ở đó.
 
 ```
-git clone -b main https://github.com/ngosen/ngosen.git
-cd ngosen
+git clone -b main https://github.com/minhmoi07/ngosen-personal-mint.git
+cd ngosen-personal-mint
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib
 cmake --build build -j8
 sudo cmake --install build
@@ -121,8 +121,8 @@ Trên NixOS không cài vào `/usr` được, nên các bước ở trên không
 kho:
 
 ```
-git clone -b main https://github.com/ngosen/ngosen.git
-cd ngosen
+git clone -b main https://github.com/minhmoi07/ngosen-personal-mint.git
+cd ngosen-personal-mint
 nix build              # dựng gói và chạy test, kết quả ở ./result
 nix flake check        # thêm bài thử nạp bộ gõ vào fcitx5 trên màn hình X ảo
 ```
@@ -156,7 +156,7 @@ unshare -Urn ctest --test-dir build-test
 Cửa sổ cài đặt cần Qt hoặc GTK. Không muốn cài chúng thì thêm `--no-settings-window` vào lệnh cài một dòng:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --no-settings-window
+curl -fsSL https://raw.githubusercontent.com/minhmoi07/ngosen-personal-mint/main/install.sh | bash -s -- --fcitx5 --no-settings-window
 ```
 
 Lệnh vẫn cài các gói giúp app GTK, Qt gõ qua fcitx5, nên máy vẫn có thư viện Qt, GTK; thứ được bỏ là cửa sổ
